@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mari ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#1a001a,#330033);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Playfair Display',serif;
+}
+
+canvas{
+    position:absolute;
+    top:0;
+    left:0;
+    z-index:0;
+}
+
+.heart-container{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    cursor:pointer;
+    transition:opacity 1s ease;
+}
+
+.heart{
+    font-size:100px;
+    color:#ff4d6d;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+.heart-text{
+    font-family:'Dancing Script',cursive;
+    font-size:42px;
+    color:white;
+}
+
+.letter{
+    position:absolute;
+    width:90%;
+    max-width:520px;
+    height:75%;
+    background:linear-gradient(135deg,#f5e6ca,#e6d3a3);
+    border-radius:12px;
+    padding:35px;
+    box-shadow:0 25px 50px rgba(0,0,0,0.6);
+    transform:rotateX(-90deg);
+    transform-origin:top;
+    transition:transform 1.4s ease, opacity 1.2s ease;
+    opacity:0;
+    z-index:3;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.letter.open{
+    transform:rotateX(0deg);
+    opacity:1;
+}
+
+.letter h1{
+    font-family:'Dancing Script',cursive;
+    font-size:34px;
+    margin-bottom:20px;
+    color:#3e2723;
+    z-index:2;
+    flex-shrink:0;
+}
+
+/* Container do texto */
+.text-container{
+    position:relative;
+    width:100%;
+    flex:1;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end; /* faz o texto começar do fundo */
+}
+
+/* Texto que sobe */
+#loveText{
+    position:absolute;
+    width:90%;
+    opacity:0;
+}
+
+/* Animação do texto subindo com fade-in gradual */
+.scroll-text{
+    animation:scrollUp 100s linear forwards, fadeInText 2s forwards;
+}
+
+@keyframes scrollUp{
+    from{transform:translateY(100%);} /* começa abaixo da carta */
+    to{transform:translateY(-50%);}   /* sobe devagar até passar */
+}
+
+@keyframes fadeInText{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.letter p{
+    font-size:18px;
+    line-height:1.7;
+    color:#4e342e;
+}
+
+.infinite-love{
+    font-weight:bold;
+    font-size:20px;
+    animation:glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 5px #ff4d6d,0 0 10px #ff4d6d;}
+    to{text-shadow:0 0 20px #ff99aa,0 0 30px #ff4d6d;}
+}
+
+#finalMessage{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%) scale(0);
+    font-family:'Dancing Script',cursive;
+    font-size:70px;
+    color:#ff4d6d;
+    opacity:0;
+    z-index:10;
+    text-shadow:0 0 20px #ff99aa;
+}
+
+.show-final{
+    animation:finalAppear 3s forwards;
+}
+
+@keyframes finalAppear{
+    to{
+        transform:translate(-50%, -50%) scale(1.2);
+        opacity:1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="heart-container" onclick="openLetter()">
+    <div class="heart">❤️</div>
+    <div class="heart-text">Para Mari</div>
+</div>
+
+<div class="letter" id="letter">
+    <h1>Minha Mari,</h1>
+    <div class="text-container">
+        <div id="loveText">
+<p>
+Meu amor,<br><br>
+Queria te agradecer por ser tão incrível,<br>
+por dar luz aos meus dias mais sombrios e tristes.<br><br>
+
+Quero que saiba que meu amor por ti ultrapassa<br>
+as barreiras do infinito<br>
+e me leva a lugares que eu nunca imaginei<br>
+nem chegar perto.<br><br>
+
+Desde que você entrou na minha vida,<br>
+tudo mudou de cor.<br>
+Ficou mais bonito.<br>
+Mais leve.<br>
+Mais colorido.<br>
+Mais lindo — lindo porque você trouxe a lindeza.<br><br>
+
+Você é a luz dos meus dias<br>
+e também é a luz em que me perco,<br>
+perdidamente apaixonado.<br><br>
+
+Você é a parte mais bonita do meu mundo.<br>
+Talvez isso seja só um site<br>
+que fiz em uma madrugada<br>
+morrendo de saudades suas…<br>
+mas é meu coração fora do peito,<br>
+expressando o maior amor que sinto por ti.<br><br>
+
+Podem existir outros universos.<br>
+Outras vidas.<br>
+Outros futuros.<br><br>
+
+Eu escolheria você.<br>
+Sempre você.<br><br>
+
+Vai ser só nós dois.<br>
+Para sempre.<br>
+Para o que der e vier.<br><br>
+
+Que você se sinta amada<br>
+da forma que eu me sinto.<br>
+Que se sinta completa<br>
+da forma que eu me sinto.<br><br>
+
+Sem você, eu não existo —<br>
+e nem quero existir.<br><br>
+
+Obrigado por ter salvo minha vida<br>
+em um momento em que nem eu mesmo conseguia.<br>
+Obrigado por ter aberto um caminho<br>
+que para mim já estava em ruínas.<br>
+Obrigado por dar luz<br>
+a uma vida que era tristeza e dor.<br><br>
+
+Você é o amor da minha vida<br>
+e pra minha vida.<br>
+E sempre vai ser.<br><br>
+
+Minha médica.<br>
+Minha amiga.<br>
+Minha melhor amiga.<br>
+Minha namorada.<br>
+Minha futura esposa.<br>
+E futura mãe dos meus filhos.<br><br>
+
+Quero que saiba que eu te amo<br>
+com o maior amor que esse universo já viu.<br><br>
+
+Só te peço para nunca esquecer uma coisa:<br><br>
+
+<span class="infinite-love">
+Eu te amo além do infinito, amore mio.
+</span>
+</p>
+        </div>
+    </div>
+</div>
+
+<div id="finalMessage">
+Eu te amo ❤️
+</div>
+
+<audio id="music" src="musica.mp3" preload="auto"></audio>
+
+<script>
+function openLetter(){
+    document.querySelector('.heart-container').style.opacity=0;
+
+    const letter = document.getElementById('letter');
+    letter.classList.add('open');
+
+    const music = document.getElementById("music");
+    music.volume = 0;
+    music.play();
+
+    let volume = 0;
+    const fade = setInterval(()=>{
+        if(volume < 1){
+            volume += 0.02;
+            music.volume = volume;
+        } else { clearInterval(fade); }
+    }, 200);
+
+    // Inicia animação do texto subindo
+    const loveText = document.getElementById('loveText');
+    loveText.style.opacity = 1; // garante que apareça
+    loveText.classList.add('scroll-text');
+
+    // O coração final aparece 5 segundos após o texto terminar
+    const scrollDuration = 100000; // 100s igual ao seu scroll
+    setTimeout(showFinalMessage, scrollDuration + 5000); // +5s delay
+}
+
+function showFinalMessage(){
+    const final = document.getElementById("finalMessage");
+    final.classList.add("show-final");
+
+    // Remove texto quando final aparece
+    const loveText = document.getElementById('loveText');
+    loveText.style.display="none";
+
+    for(let i=0;i<40;i++){createHeart();}
+}
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.innerHTML="❤️";
+    heart.style.position="fixed";
+    heart.style.left="50%";
+    heart.style.top="50%";
+    heart.style.fontSize=(Math.random()*20+20)+"px";
+    heart.style.opacity=1;
+    heart.style.zIndex=9;
+    document.body.appendChild(heart);
+
+    const angle=Math.random()*2*Math.PI;
+    const distance=Math.random()*300+100;
+    const x=Math.cos(angle)*distance;
+    const y=Math.sin(angle)*distance;
+
+    heart.animate(
+        [{transform:"translate(-50%,-50%)",opacity:1},
+         {transform:`translate(${x}px,${y}px)`,opacity:0}],
+        {duration:3000,easing:"ease-out"}
+    );
+
+    setTimeout(()=>heart.remove(),3000);
+}
+
+/* Partículas */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particlesArray=[];
+
+class Particle{
+    constructor(){
+        this.x=Math.random()*canvas.width;
+        this.y=Math.random()*canvas.height;
+        this.size=Math.random()*2+1;
+        this.speedY=Math.random()*0.6+0.3;
+    }
+    update(){
+        this.y-=this.speedY;
+        if(this.y<0){
+            this.y=canvas.height;
+            this.x=Math.random()*canvas.width;
+        }
+    }
+    draw(){
+        ctx.fillStyle="rgba(255,182,193,0.8)";
+        ctx.beginPath();
+        ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+        ctx.fill();
+    }
+}
+
+function init(){
+    for(let i=0;i<120;i++){particlesArray.push(new Particle());}
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(let i=0;i<particlesArray.length;i++){
+        particlesArray[i].update();
+        particlesArray[i].draw();
+    }
+    requestAnimationFrame(animate);
+}
+
+init();
+animate();
+</script>
+
+</body>
+</html>
